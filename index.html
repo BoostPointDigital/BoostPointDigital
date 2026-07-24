@@ -367,12 +367,14 @@
     </div>
     <div class="contact-card">
       <!--
-        TO MAKE THIS FORM SEND EMAILS:
-        1. Create a free account at https://formspree.io
-        2. Create a new form and copy its endpoint URL
-        3. Replace YOUR_FORM_ID in the action below with your form's ID
+        This form uses Netlify Forms (built into your hosting).
+        Submissions appear in Netlify under the Forms tab.
+        To get them emailed to you: Netlify > your project > Forms >
+        enable form detection, then Notifications > add email notification
+        to boostpointdigital@gmail.com.
       -->
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="contactForm">
+      <form name="contact" method="POST" data-netlify="true" id="contactForm">
+        <input type="hidden" name="form-name" value="contact">
         <div class="field">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" placeholder="Your name" required>
@@ -396,7 +398,7 @@
           <textarea id="message" name="message" placeholder="What does your business do, and what are you hoping the website will achieve?"></textarea>
         </div>
         <button type="submit" class="btn btn-primary submit">Send Message</button>
-        <p class="form-note">We usually reply within one business day.</p>
+        <p class="form-note">Or email us directly: <a href="mailto:boostpointdigital@gmail.com" style="color:var(--accent);text-decoration:none">boostpointdigital@gmail.com</a> · We usually reply within one business day.</p>
       </form>
     </div>
   </div>
@@ -405,7 +407,7 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="#top"><span class="logo-mark">▲</span> Boost Point Digital</a>
-    <p>© 2026 Boost Point Digital · boostpointdigital.net · Web Design &amp; SEO</p>
+    <p>© 2026 Boost Point Digital · boostpointdigital.net · <a href="mailto:boostpointdigital@gmail.com" style="color:var(--muted)">boostpointdigital@gmail.com</a></p>
   </div>
 </footer>
 
