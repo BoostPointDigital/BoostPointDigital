@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boost Point Digital — Web Design & SEO That Grows Your Business</title>
+<meta name="description" content="Boost Point Digital builds fast, modern websites and gets them found on Google. Web design, redesigns, local SEO, and search optimization for small businesses.">
+<meta property="og:title" content="Boost Point Digital — Web Design & SEO">
+<meta property="og:description" content="Modern websites that load fast, look sharp, and rank on Google.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boostpointdigital.net/">
+<link rel="canonical" href="https://boostpointdigital.net/">
+<style>
+  :root{
+    --bg:#070b14;
+    --bg2:#0c1220;
+    --card:#111a2e;
+    --card-edge:#1c2942;
+    --text:#e8edf7;
+    --muted:#93a1bd;
+    --accent:#4f8bff;
+    --accent2:#38e8b0;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#fff}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,11,20,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;color:var(--text)}
+  .logo-mark{
+    width:34px;height:34px;border-radius:9px;flex:0 0 34px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-size:1.05rem;color:#06101f;font-weight:900;
+  }
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    display:inline-block;padding:12px 24px;border-radius:999px;
+    font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),#6ea4ff);
+    color:#fff;box-shadow:0 8px 24px rgba(79,139,255,.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(79,139,255,.45)}
+  .btn-ghost{border:1px solid var(--card-edge);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .nav-cta{padding:10px 20px}
+  .nav-links a.btn-primary{color:#fff}
+  .nav-links a.btn-primary:hover{color:#fff}
+  .menu-btn{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:110px 0 90px;text-align:center;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(600px 300px at 20% 0%,rgba(79,139,255,.18),transparent 70%),
+      radial-gradient(600px 300px at 80% 10%,rgba(56,232,176,.12),transparent 70%);
+  }
+  .eyebrow{
+    display:inline-block;padding:7px 16px;border-radius:999px;
+    border:1px solid var(--card-edge);background:rgba(17,26,46,.6);
+    color:var(--accent2);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);
+    line-height:1.08;letter-spacing:-.03em;font-weight:850;
+    max-width:850px;margin:0 auto 22px;
+  }
+  .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{max-width:620px;margin:0 auto 38px;color:var(--muted);font-size:1.15rem}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .hero-stats{
+    display:flex;gap:0;justify-content:center;flex-wrap:wrap;
+    margin-top:70px;border:1px solid var(--card-edge);border-radius:var(--radius);
+    background:rgba(17,26,46,.5);max-width:720px;margin-left:auto;margin-right:auto;
+  }
+  .stat{padding:26px 40px;flex:1;min-width:180px}
+  .stat + .stat{border-left:1px solid var(--card-edge)}
+  .stat b{display:block;font-size:1.9rem;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:90px 0}
+  .sec-head{max-width:640px;margin:0 auto 56px;text-align:center}
+  .sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+  .sec-head p{color:var(--muted);font-size:1.05rem}
+
+  /* services */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--card);border:1px solid var(--card-edge);border-radius:var(--radius);
+    padding:32px 28px;transition:transform .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .icon{
+    width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+    font-size:1.4rem;margin-bottom:20px;
+    background:linear-gradient(135deg,rgba(79,139,255,.2),rgba(56,232,176,.2));
+    border:1px solid var(--card-edge);
+  }
+  .card h3{font-size:1.2rem;margin-bottom:10px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:.97rem}
+  .card ul{list-style:none;margin-top:16px}
+  .card li{color:var(--muted);font-size:.93rem;padding:5px 0 5px 24px;position:relative}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--accent2);font-weight:700}
+
+  /* process */
+  .process{background:var(--bg2);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+  .step{position:relative;padding:28px 24px;background:var(--card);border:1px solid var(--card-edge);border-radius:var(--radius)}
+  .step-num{
+    font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.1em;margin-bottom:12px;
+  }
+  .step h3{font-size:1.05rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.92rem}
+
+  /* why us */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .split h2{font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.02em;line-height:1.2;margin-bottom:18px}
+  .split > div > p{color:var(--muted);margin-bottom:26px}
+  .points{list-style:none}
+  .points li{display:flex;gap:14px;margin-bottom:20px}
+  .points .dot{
+    flex:0 0 40px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem;
+    background:linear-gradient(135deg,rgba(79,139,255,.2),rgba(56,232,176,.2));border:1px solid var(--card-edge);
+  }
+  .points b{display:block;margin-bottom:2px}
+  .points p{color:var(--muted);font-size:.95rem}
+  .mock{
+    border:1px solid var(--card-edge);border-radius:var(--radius);overflow:hidden;
+    background:var(--card);box-shadow:0 30px 60px rgba(0,0,0,.4);
+  }
+  .mock-bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--card-edge);background:#0d1526}
+  .mock-bar i{width:10px;height:10px;border-radius:50%;background:#243254;display:block}
+  .mock-body{padding:26px}
+  .bar-row{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .bar-label{flex:0 0 92px;color:var(--muted);font-size:.8rem}
+  .bar{flex:1;height:10px;border-radius:6px;background:#1a2540;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .mock-note{margin-top:8px;color:var(--muted);font-size:.8rem}
+
+  /* contact */
+  .contact-card{
+    max-width:640px;margin:0 auto;background:var(--card);
+    border:1px solid var(--card-edge);border-radius:20px;padding:44px;
+  }
+  .field{margin-bottom:20px}
+  label{display:block;font-size:.9rem;font-weight:600;margin-bottom:8px}
+  input,textarea,select{
+    width:100%;padding:14px 16px;border-radius:12px;
+    background:#0c1424;border:1px solid var(--card-edge);color:var(--text);
+    font-size:1rem;font-family:inherit;transition:border-color .2s;
+  }
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+  textarea{resize:vertical;min-height:120px}
+  .form-note{color:var(--muted);font-size:.85rem;margin-top:14px;text-align:center}
+  .submit{width:100%;font-size:1.05rem;padding:15px}
+
+  /* footer */
+  footer{border-top:1px solid rgba(255,255,255,.06);padding:44px 0;text-align:center}
+  footer .logo{justify-content:center;margin-bottom:12px}
+  footer p{color:var(--muted);font-size:.9rem}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .grid3{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr;gap:40px}
+    .nav-links{
+      display:none;position:absolute;top:72px;left:0;right:0;
+      flex-direction:column;gap:0;background:var(--bg2);
+      border-bottom:1px solid var(--card-edge);padding:10px 0;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:14px 24px;width:100%;text-align:center}
+    .menu-btn{display:block}
+    .stat + .stat{border-left:none;border-top:1px solid var(--card-edge)}
+    .hero{padding:80px 0 60px}
+    section{padding:64px 0}
+  }
+  @media(max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .contact-card{padding:30px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top">
+        <span class="logo-mark">▲</span>
+        Boost&nbsp;Point&nbsp;Digital
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact" class="btn btn-primary nav-cta">Get a Free Quote</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Web Design &nbsp;•&nbsp; SEO</span>
+    <h1>Websites that look sharp<br>and <span class="grad">get found on Google</span></h1>
+    <p>Boost Point Digital builds fast, modern websites for small businesses — then optimizes them so your customers actually find you when they search.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn btn-ghost">See Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>Fast</b><span>sites built to load in under 2s</span></div>
+      <div class="stat"><b>Mobile-first</b><span>looks great on every device</span></div>
+      <div class="stat"><b>SEO-ready</b><span>built to rank from day one</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What we do</h2>
+      <p>Two things, done properly: build you a website worth visiting, and make sure people can find it.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">🖥️</div>
+        <h3>Web Design</h3>
+        <p>Custom, modern websites designed around your business — not a cookie-cutter template.</p>
+        <ul>
+          <li>New websites &amp; landing pages</li>
+          <li>Mobile-first, responsive layouts</li>
+          <li>Fast load speeds</li>
+          <li>Contact forms &amp; booking setup</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">🔄</div>
+        <h3>Website Redesign</h3>
+        <p>Already have a site that looks dated or barely gets visitors? We rebuild it into something that works.</p>
+        <ul>
+          <li>Modern refresh of your current site</li>
+          <li>Speed &amp; performance fixes</li>
+          <li>Clear calls-to-action that convert</li>
+          <li>Content cleanup &amp; reorganization</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>SEO</h3>
+        <p>Search engine optimization that helps your business show up when local customers are looking.</p>
+        <ul>
+          <li>Local SEO &amp; Google Business Profile</li>
+          <li>Keyword research &amp; on-page SEO</li>
+          <li>Technical SEO audits</li>
+          <li>Monthly reporting you can understand</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>A simple four-step process — you always know where your project stands.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <h3>Discovery</h3>
+        <p>We talk about your business, your customers, and what you want the site to accomplish.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <h3>Design</h3>
+        <p>You get a design preview to review. We revise until it feels right — no surprises.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <h3>Build &amp; Optimize</h3>
+        <p>We build the site, wire up forms and analytics, and bake in SEO fundamentals from the start.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <h3>Launch &amp; Grow</h3>
+        <p>Your site goes live on your domain. Optional ongoing SEO keeps the traffic climbing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Why Boost Point Digital?</h2>
+        <p>Most small-business websites are either pretty but invisible, or visible but embarrassing. We refuse to make you choose.</p>
+        <ul class="points">
+          <li>
+            <span class="dot">⚡</span>
+            <div><b>Speed is a feature</b><p>Slow sites lose customers and rankings. Everything we ship is built to load fast.</p></div>
+          </li>
+          <li>
+            <span class="dot">🎯</span>
+            <div><b>Built to convert</b><p>A website is a salesperson, not a brochure. Clear messaging and calls-to-action come standard.</p></div>
+          </li>
+          <li>
+            <span class="dot">🤝</span>
+            <div><b>Straight talk, no jargon</b><p>You'll always know what we're doing, why, and what it costs. Plain-English reporting.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i></div>
+        <div class="mock-body">
+          <div class="bar-row"><span class="bar-label">Speed score</span><div class="bar"><i style="width:96%"></i></div></div>
+          <div class="bar-row"><span class="bar-label">Mobile UX</span><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="bar-row"><span class="bar-label">SEO health</span><div class="bar"><i style="width:94%"></i></div></div>
+          <div class="bar-row"><span class="bar-label">Best practices</span><div class="bar"><i style="width:98%"></i></div></div>
+          <p class="mock-note">The scorecard every Boost Point site is built to hit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Let's boost your business</h2>
+      <p>Tell us a little about your project and we'll get back to you with a free, no-pressure quote.</p>
+    </div>
+    <div class="contact-card">
+      <!--
+        TO MAKE THIS FORM SEND EMAILS:
+        1. Create a free account at https://formspree.io
+        2. Create a new form and copy its endpoint URL
+        3. Replace YOUR_FORM_ID in the action below with your form's ID
+      -->
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="contactForm">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="service">What do you need?</label>
+          <select id="service" name="service">
+            <option>New website</option>
+            <option>Website redesign</option>
+            <option>SEO</option>
+            <option>Website + SEO</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Tell us about your project</label>
+          <textarea id="message" name="message" placeholder="What does your business do, and what are you hoping the website will achieve?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary submit">Send Message</button>
+        <p class="form-note">We usually reply within one business day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">▲</span> Boost Point Digital</a>
+    <p>© 2026 Boost Point Digital · boostpointdigital.net · Web Design &amp; SEO</p>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+</script>
+</body>
+</html>
